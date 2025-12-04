@@ -1,0 +1,107 @@
+import java.util.Scanner;
+import java.util.InputMismatchException;
+
+/**
+ * SistemaEscolar
+ * Simula um sistema de notas escolares, calculando médias bimestrais,
+ * semestrais e a média final a partir de 8 notas anuais (2 por bimestre).
+ */
+public class SistemaEscolar {
+
+    public static void main(String[] args) {
+        // Inicializa o scanner para ler a entrada do usuário
+        Scanner scanner = new Scanner(System.in);
+        // Array para armazenar as 8 notas anuais (2 por bimestre)
+        double[] notas = new double[8];
+        String[] bimesters = {"1º", "1º", "2º", "2º", "3º", "3º", "4º", "4º"};
+        
+        System.out.println("--- Sistema de Cálculo de Média Escolar ---");
+        System.out.println("Por favor, insira as 8 notas anuais (duas notas por bimestre).");
+        
+        // Loop para coletar as 8 notas do aluno
+        for (int i = 0; i < 8; i++) {
+            boolean entradaValida = false;
+            while (!entradaValida) {
+                try {
+                    // Determina o número da nota dentro do bimestre (1 ou 2)
+                    int numNota = (i % 2) + 1;
+                    
+                    System.out.printf("Insira a Nota %d do %s Bimestre: ", numNota, bimesters[i]);
+                    double nota = scanner.nextDouble();
+
+                    if (nota < 0 || nota > 10) {
+                        System.out.println("Nota inválida. Por favor, insira um valor entre 0 e 10.");
+                    } else {
+                        notas[i] = nota;
+                        entradaValida = true;
+                    }
+                } catch (InputMismatchException e) {
+                    System.out.println("Erro: Entrada inválida. Por favor, insira um número.");
+                    scanner.next(); // Limpa o buffer do scanner
+                }
+            }
+        }
+
+        // 1. Cálculo das Médias Bimestrais
+        double mediaBim1 = (notas[0] + notas[1]) / 2.0;
+        double mediaBim2 = (notas[2] + notas[3]) / 2.0;
+        double mediaBim3 = (notas[4] + notas[5]) / 2.0;
+        double mediaBim4 = (notas[6] + notas[7]) / 2.0;
+
+        // 2. Cálculo das Médias Semestrais
+        double mediaSem1 = (mediaBim1 + mediaBim2) / 2.0;
+        double mediaSem2 = (mediaBim3 + mediaBim4) / 2.0;
+        
+        // 3. Cálculo da Média Final
+        double mediaFinal = (mediaSem1 + mediaSem2) / 2.0;
+
+        // Fecha o scanner
+        scanner.close();
+
+        // 4. Apresentação dos Resultados (Formatado)
+        System.out.println("\n\n--- Boletim Final ---");
+        
+        System.out.println("*************************************************");
+        
+        // Detalhes do 1º Semestre
+        System.out.println("1º Bimestre:");
+        System.out.printf("  Notas Inseridas: %.1f e %.1f\n", notas[0], notas[1]);
+        System.out.printf("  Média Bimestral: %.1f\n", mediaBim1);
+        
+        System.out.println("2º Bimestre:");
+        System.out.printf("  Notas Inseridas: %.1f e %.1f\n", notas[2], notas[3]);
+        System.out.printf("  Média Bimestral: %.1f\n", mediaBim2);
+        
+        System.out.println("-------------------------------------------------");
+        System.out.printf("Média do 1º Semestre: %.1f\n", mediaSem1);
+        
+        System.out.println("*************************************************");
+        
+        // Detalhes do 2º Semestre
+        System.out.println("3º Bimestre:");
+        System.out.printf("  Notas Inseridas: %.1f e %.1f\n", notas[4], notas[5]);
+        System.out.printf("  Média Bimestral: %.1f\n", mediaBim3);
+
+        System.out.println("4º Bimestre:");
+        System.out.printf("  Notas Inseridas: %.1f e %.1f\n", notas[6], notas[7]);
+        System.out.printf("  Média Bimestral: %.1f\n", mediaBim4);
+        
+        System.out.println("-------------------------------------------------");
+        System.out.printf("Média do 2º Semestre: %.1f\n", mediaSem2);
+        
+        System.out.println("*************************************************");
+        
+        // Média Final
+        System.out.printf("MÉDIA FINAL ANUAL: %.1f\n", mediaFinal);
+        System.out.println("*************************************************");
+
+        // Mensagem de status (exemplo básico)
+        if (mediaFinal >= 7.0) {
+            System.out.println("Situação: APROVADO! Parabéns!");
+        } else if (mediaFinal >= 5.0) {
+            System.out.println("Situação: Recuperação. Você ainda tem chance!");
+        } else {
+            System.out.println("Situação: Reprovado. É necessário mais esforço.");
+        }
+    }
+}
