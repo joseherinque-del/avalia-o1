@@ -1,0 +1,55 @@
+import java.util.Scanner;
+import java.util.InputMismatchException;
+
+/**
+ * ConversorTemperatura
+ * Recebe uma temperatura em graus Celsius (°C) e a converte para
+ * as escalas Fahrenheit (°F) e Kelvin (K).
+ */
+public class ConversorTemperatura {
+
+    public static void main(String[] args) {
+        // Inicializa o scanner para ler a entrada do usuário
+        Scanner scanner = new Scanner(System.in);
+        double temperaturaCelsius = 0.0;
+        boolean entradaValida = false;
+
+        System.out.println("--- Conversor de Temperatura (°C para °F e K) ---");
+
+        // Loop para garantir que a entrada seja um número válido
+        while (!entradaValida) {
+            try {
+                System.out.print("Digite a temperatura em graus Celsius (°C): ");
+                temperaturaCelsius = scanner.nextDouble();
+                entradaValida = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Erro: Entrada inválida. Por favor, insira um valor numérico para a temperatura.");
+                scanner.next(); // Limpa o buffer do scanner
+            }
+        }
+
+        // Fecha o scanner após a leitura
+        scanner.close();
+
+        // 1. Fórmulas de Conversão
+        // Fahrenheit (°F) = (Celsius (°C) × 9/5) + 32
+        double temperaturaFahrenheit = (temperaturaCelsius * 9.0 / 5.0) + 32.0;
+
+        // Kelvin (K) = Celsius (°C) + 273.15
+        double temperaturaKelvin = temperaturaCelsius + 273.15;
+
+        // 2. Apresentação dos Resultados (Formatado)
+        System.out.println("\n--- Resultados da Conversão ---");
+        
+        // Exibe a temperatura original em Celsius (com uma casa decimal)
+        System.out.printf("Temperatura em Celsius: %.1f °C\n", temperaturaCelsius);
+        
+        // Exibe a temperatura em Fahrenheit (com uma casa decimal)
+        System.out.printf("Temperatura em Fahrenheit: %.1f °F\n", temperaturaFahrenheit);
+        
+        // Exibe a temperatura em Kelvin (com duas casas decimais, padrão para Kelvin)
+        System.out.printf("Temperatura em Kelvin: %.2f K\n", temperaturaKelvin);
+        
+        System.out.println("-------------------------------");
+    }
+}
